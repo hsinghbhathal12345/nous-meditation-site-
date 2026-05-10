@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOUS Meditation — Conscious Meditation</title>
+  <meta name="description" content="A conscious meditation practice. Learn to listen for the wisdom that speaks beneath your thoughts. One-day retreats, quarterly, in person.">
+
+  <!-- Open Graph (for sharing on WhatsApp, social, etc.) -->
+  <meta property="og:title" content="NOUS Meditation">
+  <meta property="og:description" content="A voice beneath the noise. Conscious meditation. One day. Quarterly. In person.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nousmeditation.nousschool.org">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Fonts: Fraunces (display serif) + Mulish (body sans). Both via Google Fonts. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Mulish:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================
+       Shabad Meditation — landing page
+       Edit the [PLACEHOLDERS] in the body before launch:
+         - [CITY]            → first retreat city
+         - [MONTH YEAR]      → first retreat month and year
+         - [PRACTITIONER LINE] → optional, can keep generic
+       Form submissions: handled by Netlify Forms automatically
+       (because the <form> has the `netlify` attribute).
+       View submissions in your Netlify dashboard → Forms.
+       ============================================ */
+
+    :root {
+      --bg: #f5efe4;
+      --ink: #1f1b15;
+      --ink-soft: #4a4035;
+      --muted: #7a6e5e;
+      --accent: #a64f1e;
+      --accent-deep: #6e3210;
+      --rule: #d6cab4;
+      --rule-soft: #e6dcc7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Mulish', sans-serif;
+      font-weight: 400;
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+    }
+
+    /* Subtle paper warmth via gradient — invisible but felt */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at top, rgba(255, 245, 220, 0.4), transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 80px 32px 60px;
+    }
+
+    /* Wordmark */
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-family: 'Fraunces', serif;
+      font-weight: 400;
+      font-size: 14px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 120px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease-out 0.1s forwards;
+    }
+
+    .wordmark .mark {
+      width: 34px;
+      height: 16px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    /* Hero */
+    .hero {
+      margin-bottom: 96px;
+      opacity: 0;
+      animation: fadeUp 1s ease-out 0.3s forwards;
+    }
+
+    .hero h1 {
+      font-family: 'Fraunces', serif;
+      font-weight: 300;
+      font-size: clamp(44px, 7vw, 68px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 28px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--accent);
+    }
+
+    .hero .lede {
+      font-family: 'Fraunces', serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: 22px;
+      line-height: 1.45;
+      color: var(--ink-soft);
+      max-width: 480px;
+    }
+
+    /* Section — numbered editorial style */
+    section {
+      margin-bottom: 80px;
+      opacity: 0;
+      animation: fadeUp 1s ease-out forwards;
+    }
+
+    section:nth-of-type(1) { animation-delay: 0.5s; }
+    section:nth-of-type(2) { animation-delay: 0.65s; }
+    section:nth-of-type(3) { animation-delay: 0.8s; }
+    section:nth-of-type(4) { animation-delay: 0.95s; }
+
+    .section-label {
+      font-family: 'Mulish', sans-serif;
+      font-weight: 500;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+
+    section h2 {
+      font-family: 'Fraunces', serif;
+      font-weight: 400;
+      font-size: 28px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+
+    section p {
+      color: var(--ink-soft);
+      margin-bottom: 18px;
+      max-width: 560px;
+    }
+
+    section p:last-child { margin-bottom: 0; }
+
+    /* "Who it's for" list */
+    .who-list {
+      list-style: none;
+      padding: 0;
+      margin-top: 8px;
+    }
+
+    .who-list li {
+      font-family: 'Fraunces', serif;
+      font-weight: 300;
+      font-size: 19px;
+      line-height: 1.4;
+      color: var(--ink);
+      padding: 18px 0;
+      border-bottom: 1px solid var(--rule-soft);
+    }
+
+    .who-list li:last-child { border-bottom: none; }
+
+    .who-list li::before {
+      content: '—';
+      color: var(--accent);
+      margin-right: 14px;
+      font-weight: 400;
+    }
+
+    /* Format card — quiet, key facts */
+    .format-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px 40px;
+      margin-top: 8px;
+      padding: 36px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .format-grid dt {
+      font-family: 'Mulish', sans-serif;
+      font-weight: 500;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .format-grid dd {
+      font-family: 'Fraunces', serif;
+      font-weight: 400;
+      font-size: 20px;
+      color: var(--ink);
+      margin-left: 0;
+    }
+
+    .format-grid dd .price {
+      font-weight: 500;
+    }
+
+    /* Form */
+    .signup {
+      margin-top: 16px;
+    }
+
+    .signup-intro {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 20px;
+      color: var(--ink-soft);
+      margin-bottom: 24px;
+      max-width: 480px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 12px;
+      max-width: 520px;
+      flex-wrap: wrap;
+    }
+
+    .form-row input[type="email"] {
+      flex: 1;
+      min-width: 220px;
+      padding: 16px 20px;
+      border: 1px solid var(--rule);
+      background: rgba(255, 255, 255, 0.5);
+      font-family: 'Mulish', sans-serif;
+      font-size: 15px;
+      color: var(--ink);
+      border-radius: 0;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .form-row input[type="email"]:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .form-row input[type="email"]::placeholder {
+      color: var(--muted);
+    }
+
+    .form-row button {
+      padding: 16px 28px;
+      background: var(--ink);
+      color: var(--bg);
+      border: none;
+      font-family: 'Mulish', sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .form-row button:hover {
+      background: var(--accent-deep);
+    }
+
+    .form-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 100px;
+      padding-top: 40px;
+      border-top: 1px solid var(--rule);
+      opacity: 0;
+      animation: fadeUp 1s ease-out 1.1s forwards;
+    }
+
+    .lineage {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 16px;
+      color: var(--ink-soft);
+      max-width: 520px;
+      margin-bottom: 28px;
+      line-height: 1.55;
+    }
+
+    .practitioner-link {
+      font-family: 'Mulish', sans-serif;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .practitioner-link a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 1px;
+      transition: border-color 0.2s ease;
+    }
+
+    .practitioner-link a:hover {
+      border-bottom-color: var(--accent);
+    }
+
+    .footer-meta {
+      margin-top: 48px;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      main {
+        padding: 56px 24px 48px;
+      }
+
+      .wordmark {
+        margin-bottom: 80px;
+      }
+
+      .hero {
+        margin-bottom: 72px;
+      }
+
+      .hero .lede {
+        font-size: 19px;
+      }
+
+      section {
+        margin-bottom: 64px;
+      }
+
+      section h2 {
+        font-size: 24px;
+      }
+
+      .format-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .form-row button {
+        width: 100%;
+      }
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .wordmark, .hero, section, footer {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+
+    <div class="wordmark">
+      <svg class="mark" viewBox="0 0 68 32" aria-hidden="true">
+        <line x1="10" y1="22" x2="58" y2="22" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="34" cy="10" r="2.4" fill="var(--accent)"/>
+      </svg>
+      NOUS Meditation
+    </div>
+
+    <header class="hero">
+      <h1>A voice beneath the <em>noise</em>.</h1>
+      <p class="lede">Most meditation tries to quiet the mind. Conscious meditation teaches you to listen for what speaks underneath it.</p>
+    </header>
+
+    <section>
+      <div class="section-label">01 — The Practice</div>
+      <h2>What conscious meditation is</h2>
+      <p>Conscious meditation is meditation aimed at awareness itself — not at relaxation, not at productivity, but at the awareness that perceives thought.</p>
+      <p>There is a voice beneath the noise of thought — the wisdom that arrives before thinking begins. Contemplative traditions across the world have pointed to it. It is not loud. It does not announce itself. It arises in the same place as thought and ego, and most meditation methods quiet it alongside them.</p>
+      <p>The work of NOUS Meditation is to separate them — to learn the difference, to recognise the wise voice, and to stay with it long enough to be reshaped by it.</p>
+      <p>Rooted in a contemplative wisdom tradition carried intact for four hundred years, taught as a universal mind science. Not a faith. A method.</p>
+    </section>
+
+    <section>
+      <div class="section-label">02 — The Day</div>
+      <h2>What a retreat looks like</h2>
+      <p>One full day, in a quiet room, with a small group. Morning practice. Teaching on how the inner voice is heard, and how it is missed. A long afternoon of practice. Closing integration. No phones. No performance. Lunch is provided.</p>
+      <p>You leave with a practice you can keep, and the beginning of an ear for what speaks beneath your thoughts.</p>
+    </section>
+
+    <section>
+      <div class="section-label">03 — Who it is for</div>
+      <h2>If any of these is true</h2>
+      <ul class="who-list">
+        <li>You have tried meditation and want one that lands.</li>
+        <li>You sense there is something wiser in you than your thoughts, and want to hear it.</li>
+        <li>You are ready to sit quietly for a day and find out what is underneath.</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="section-label">04 — Format</div>
+      <h2>Quarterly retreats</h2>
+      <dl class="format-grid">
+        <div>
+          <dt>Length</dt>
+          <dd>One day</dd>
+        </div>
+        <div>
+          <dt>Investment</dt>
+          <dd><span class="price">$297</span></dd>
+        </div>
+        <div>
+          <dt>Frequency</dt>
+          <dd>Quarterly</dd>
+        </div>
+        <div>
+          <dt>Taught by</dt>
+          <dd>NOUS Certified Practitioners</dd>
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <dt>Next retreat</dt>
+          <dd>[CITY] · [MONTH YEAR]</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="notify">
+      <div class="section-label">Stay in touch</div>
+      <p class="signup-intro">We open one cohort at a time. Leave your email and we will let you know when a retreat opens near you.</p>
+
+      <!-- Netlify Forms: this form auto-registers with Netlify on first deploy.
+           No backend needed. View submissions in Netlify dashboard → Forms.
+           To switch later (e.g. to Supabase), replace action / handler. -->
+      <form class="signup" name="nous-meditation-signup" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="nous-meditation-signup">
+        <p style="display:none;"><label>Don't fill this out: <input name="bot-field"></label></p>
+        <div class="form-row">
+          <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address">
+          <button type="submit">Notify me</button>
+        </div>
+        <p class="form-note">One email when a retreat opens. Nothing else.</p>
+      </form>
+    </section>
+
+    <footer>
+      <p class="lineage">Rooted in a contemplative wisdom tradition carried intact for four hundred years. Taught by NOUS Certified Practitioners.</p>
+      <p class="practitioner-link">Interested in training to teach NOUS Meditation? <a href="mailto:hello@nousschool.org?subject=NOUS%20Meditation%20Practitioner%20Training">Get in touch.</a></p>
+      <p class="footer-meta">© NOUS Meditation · A NOUS School practice</p>
+    </footer>
+
+  </main>
+
+</body>
+</html>
