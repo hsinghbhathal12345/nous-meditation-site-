@@ -77,6 +77,16 @@
     }
 
     /* Wordmark */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 120px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease-out 0.1s forwards;
+    }
+
     .wordmark {
       display: inline-flex;
       align-items: center;
@@ -87,9 +97,40 @@
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--ink-soft);
-      margin-bottom: 120px;
-      opacity: 0;
-      animation: fadeUp 0.9s ease-out 0.1s forwards;
+    }
+
+    .top-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Fraunces', serif;
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      text-decoration: none;
+      padding: 8px 14px;
+      border: 0.5px solid rgba(31,27,21,0.22);
+      border-radius: 1px;
+      transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+    .top-cta:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: rgba(166,79,30,0.04);
+    }
+    .top-cta .arrow {
+      font-size: 11px;
+      line-height: 1;
+    }
+
+    @media (max-width: 600px) {
+      .top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 80px;
+      }
     }
 
     .wordmark .mark {
@@ -420,12 +461,17 @@
 
   <main>
 
-    <div class="wordmark">
-      <svg class="mark" viewBox="0 0 68 32" aria-hidden="true">
-        <line x1="10" y1="22" x2="58" y2="22" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-        <circle cx="34" cy="10" r="2.4" fill="var(--accent)"/>
-      </svg>
-      NOUS Meditation
+    <div class="top-bar">
+      <div class="wordmark">
+        <svg class="mark" viewBox="0 0 68 32" aria-hidden="true">
+          <line x1="10" y1="22" x2="58" y2="22" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          <circle cx="34" cy="10" r="2.4" fill="var(--accent)"/>
+        </svg>
+        NOUS Meditation
+      </div>
+      <a class="top-cta" href="https://nousschool.org" rel="noopener">
+        NOUS School <span class="arrow" aria-hidden="true">↗</span>
+      </a>
     </div>
 
     <header class="hero">
